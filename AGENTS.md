@@ -13,7 +13,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Prove/regen states: `python -X utf8 tools/debug/prove.py --jobs 2` (every scene from a cold boot -> `work/states/<scene>.mss`, sheet `work/qa/scenes/sheet.png`; ~560 MB per job). Ad hoc: `--var MAP=n`, `--var EVENT=0x1D2` (any story event), `--var RAWMODE=n --var RAWSUB=n`
 - Map tour: `python -X utf8 tools/debug/maptour.py --jobs 2` (one shot per map id 0-140 -> `work/qa/maps/sheet*.png`)
 - Release:  `python -X utf8 tools/release.py` (patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Shingata Medarot - Kuwagata Version (Japan).gba` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own MesenCE QA fork in `tools/mesen/` (release qa-1, https://github.com/minhnhattonthat/MesenCE/releases/download/qa-1/Mesen_qa-1_Windows.zip, via `python -X utf8 $SKILL/scripts/fetch_emu.py mesen --force`; replaced upstream 2.2.1 on 2026-11-19 because the fork's debugger RAM doesn't scale with ROM size; gitignored; needs `tools/mesen/Firmware/gba_bios.bin`, SHA-1 300c20df...). Savestates: `work/states/`.
