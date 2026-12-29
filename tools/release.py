@@ -30,6 +30,7 @@ SKILL = Path(_SKILL)  # tools/skill.py gives a str
 PY = [sys.executable, "-X", "utf8"]
 TMP = ROOT / "work/release_tmp"
 SWEEP_OLD = ROOT / "work/qa/sweep/strings_f9164d00.tsv"  # the build the sweep logs ran on (v1.1)
+CREDITS_PTRS = (0x510C28, 0x510DC0)  # staff credits: 102 pointers right after the credits strings (Kuwagata offsets)
 KABUTO_QA = ROOT / "work/qa/kabuto"  # the Kabuto build's visual tour (its manifest gates only --game kabuto)
 # per game: base ROM, build, release name, zip README, base hashes file
 GAMES = {
@@ -82,6 +83,28 @@ def jp_left_inputs(strings=None):
                                           for _, a in rows), encoding="utf-8")
 
 
+def jp_left_ranges(rom):
+    """[(first, last)] of the build to scan: everything except the staff credits' pointer table.
+
+    The credits strings end in FE, not NUL, so jp_left reads on into the table behind them, whose bytes look like kana
+    ("30 0B 51 08" = 0x08510B30) and move with every text edit. Cutting the table out of the range keeps text right
+    beside it in the scan; listing it in --known would not (jp_left drops any run that touches a known byte).
+    """
+    lo = version.at(CREDITS_PTRS[0])
+    hi = lo + CREDITS_PTRS[1] - CREDITS_PTRS[0]
+    for p in range(lo, hi, 4):
+        if not 0x8000000 <= int.from_bytes(rom[p:p + 4], "little") < 0x8000000 + len(rom):
+            fail("jp_left", f"credits pointer table: 0x{p:X} is no ROM pointer")
+    return [(0, lo - 1), (hi, len(rom) - 1)]
+
+
+def jp_left_cmd(built, strings=None):
+    jp_left_inputs(strings)
+    ranges = [f"--range={lo:X}-{hi:X}" for lo, hi in jp_left_ranges(Path(built).read_bytes())]
+    return PY + [SKILL / "scripts/jp_left.py", built, "--tbl", TMP / "jp_left.tbl", "--slots", TMP / "slots.txt",
+                 "--known", TMP / "jp_left_known.txt", *ranges]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", default="1.0")
@@ -105,9 +128,7 @@ def main():
     run("smoke", PY + [SKILL / "scripts/emu.py", built, "--out", "work/qa/release_smoke", "--route",
                        "tools/routes/boot.txt", "--smoke"])
     version.select(a.game)
-    jp_left_inputs(strings)
-    run("jp_left", PY + [SKILL / "scripts/jp_left.py", built, "--tbl", TMP / "jp_left.tbl", "--slots",
-                         TMP / "slots.txt", "--known", TMP / "jp_left_known.txt"])
+    run("jp_left", jp_left_cmd(built, strings))
     # the story pass (text, shared by both games) gates both; each game's visual tour gates its own build
     manifests = [m for m in sorted((ROOT / "work/qa").rglob("manifest.tsv"))
                  if "story" in m.parts or (KABUTO_QA in m.parents) == kabuto]

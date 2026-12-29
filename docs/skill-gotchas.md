@@ -52,4 +52,5 @@ One line per gotcha: the reference file it belongs in, then the fact.
 - references/emulator-qa.md: `emu.write` without a memory type fails in Mesen; a shim that defaults it lets a script pass in mGBA only.
 - references/emulator-qa.md: a visual review at sheet scale missed stray pixels beside redrawn labels (a banner's leftover tiles, 5 px ticks) that a reviewer told to zoom every shot to 3x found at once. Put "zoom every shot" in the dispatch.
 - references/pipeline.md: `cp -r` of a verdicts folder loses the file times, and `qa_gate.py` reads verdicts oldest first, so fixed lines lose to old issues: use `cp -rp`.
+- scripts/jp_left.py: `--slots` with FE-ended strings reads on into a pointer table behind them, and pointers can decode as kana; the hits move with every text edit. Cut the table with `--range`, not `--known`: `--known` drops every run touching a listed byte, so real text right beside the table would be hidden (tests/test_jp_left_credits.py plants text on both edges).
 - `tools/glossary_names.py` ignores `--help` and rewrites glossary.md (drops the hand-written Kabuto rows).
