@@ -10,7 +10,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   947e8190b42c0db13e8ac95c7d0c82946bd30889. Release: tag v1.1 with both zips; issue #3 stays open until the reporter
   confirms.
   - Checked on these exact ROMs: tournament battle won, 0 sprites off screen, player walks (MesenCE and mGBA 0.11, both
-    games); scene tour 77/77 on each; `tools/release.py --version 1.1` for each game.
+    games); scene tour 77/77 on each; text sweep 6901 shown / 1128 waived / 0 failing; every gate of
+    `tools/release.py --version 1.1` for each game.
+  - Release tools: the leftover-Japanese scan leaves out the credits pointer table (false alarms, also on v1.0; test in
+    `tests/test_jp_left_credits.py`), and `tools/bps.py` is the skill's current copy, so patches carry no original data.
   - The v1.0 sweep logs were gone (cleaned), so the text sweep was run again on f9164d00 (`release.py` SWEEP_OLD now
     names that build). `tools/lua/sweep.lua` fills empty piece buffers, so lines with `{var:01}`-`{var:04}` no longer
     hang it. Keep `work/qa/sweep` for the next release, or it takes about an hour again.
