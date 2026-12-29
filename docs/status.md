@@ -5,6 +5,30 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Phase:** 9. **v1.0 published 2026-11-17** by the user: https://github.com/minhnhattonthat/shingata-medarot-kuwagata-version-en/releases/tag/v1.0
   (tag v1.0 = 772e259, asset Shingata_Medarot_Kuwagata_EN_v1.0.zip 336942 bytes, .bps SHA-1 524dd835...). Repo made
   public, description set to the game title. Next: player bug reports (`gh issue list --label bug`).
+- **2026-12-29: v1.1, both games (owner approved the 23 shorter names and the release).** Patched ROMs: Kuwagata CRC32
+  D5FB2B3A, sha1 f9164d00f248a95bdb7943cf47118465c6ea8ff7; Kabuto CRC32 2783157B, sha1
+  947e8190b42c0db13e8ac95c7d0c82946bd30889. Release: tag v1.1 with both zips; issue #3 stays open until the reporter
+  confirms.
+  - Checked on these exact ROMs: tournament battle won, 0 sprites off screen, player walks (MesenCE and mGBA 0.11, both
+    games); scene tour 77/77 on each; `tools/release.py --version 1.1` for each game.
+  - The v1.0 sweep logs were gone (cleaned), so the text sweep was run again on f9164d00 (`release.py` SWEEP_OLD now
+    names that build). `tools/lua/sweep.lua` fills empty piece buffers, so lines with `{var:01}`-`{var:04}` no longer
+    hang it. Keep `work/qa/sweep` for the next release, or it takes about an hour again.
+  - Visual review of both tours (`work/qa/tour_v11`, `work/qa/kabuto/tour_v11`, left English, right Japanese): ten small
+    drawing flaws, all in v1.0 too. **Next: fix the ten (D18 has scenes and pixel areas), then re-tour both games.**
+- **2026-12-29: issue #3, the fix** (reported by @jpmedabots-lgtm; D17). In a robattle the
+  opponents' Medabots left the screen, and after it the player couldn't walk (the menu still opened). One cause for
+  both, confirmed: English names longer than the game's bounded copy lost their FE and were drawn past the object
+  table (docs/re/text.md "Names drawn as sprites"). Moving the cursor over a part like Perfect Defense was enough.
+  Fix: 23 names shortened (20 in 46A508, 3 in 466688); no other byte of either ROM differs except the shifted text and
+  its pointers. Builds: Kuwagata f9164d00, Kabuto 947e8190 (sha1).
+  - Both games, v1.0 vs fixed, tournament battle won, then walking (mGBA 0.11): sprites off screen 11 -> 0; walk
+    Kuwagata 3/67 -> 38/48 moves, Kabuto 0/7 -> 5/7. The Japanese ROM has none of it. Shots: `work/qa/mgba_*`.
+  - Kuwagata used the reporter's save; Kabuto a new game with that party written into RAM. Battles were shortened by
+    lowering the opponents' armor after the menus had been browsed.
+  - Open: the junk lands in the block the game saves, so a save made while stuck may stay broken (none seen; the
+    reporter's save is clean). The reporter's "V.1.1" is unexplained: only v1.0 existed then.
+  - Open, minor: the skill "Medaforce Double" (90 px, already in v1.0) is slightly wider than its battle-menu box.
 - **2026-11-19: Kabuto Version patch (D16, docs/re/kabuto.md).** `build.py --version kabuto` ->
   build/medarot_kabuto_en.gba from `rom/Shingata Medarot - Kabuto Version (Japan).gba` (`rom_kabuto.sha1`).
   `tools/romalign.py` -> `data/kabuto_map.tsv`; `tools/version.py` maps every Kuwagata offset of the stages (font,
@@ -457,8 +481,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
     - Width gate complete: `names_default` is gone. 46EDA0 = `battle_menu` (68 px/10 B, the bottom-right box of
       the robattle command menu), 46F0BC = `battle_status_box` (80/10, the teal box in the parts picker), 46A6F0 leg
       types = `name_box_10` (parts_legs_detail). 466688 attack names, 469450 model codes, 46A508 weapon kinds and
-      470B08 part slots = `var_piece` (19 bytes, 100 px): code strcpy's them into the F9 01-04 piece buffers
-      (0x030005C6 + 20*n) for battle lines such as うつこうどう レーザー!. `{var:01}`-`{var:04}` are linted at 100 px.
+      470B08 part slots = `var_piece` (19 bytes, 100 px; wrong, see issue #3 above: now `medal_skill` 16, `model_code`
+      6, `weapon_kind` 11, `part_slot` 13): code copies them into the F9 01-04 piece buffers (0x030005C6 + 20*n) for battle lines such as うつこうどう レーザー!. `{var:01}`-`{var:04}` are linted at 100 px.
       `lint.py`: 0 warnings (no guessed variant left). Evidence shots in `work/qa/wg/`.
     - The tile-map renderer 0x08062ABC is link-cable code; the parts-trade name draws in the English charset,
       centred, 10 bytes whole (docs/re/text.md §Font, "Resolved").

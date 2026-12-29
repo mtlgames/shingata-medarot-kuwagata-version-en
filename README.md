@@ -22,8 +22,30 @@ helps most.
 | Name entry | Translated: English letter grid (ABC / abc / 123) |
 | Staff credits | Translated |
 
-Known issues: none known; see [Issues](../../issues). Two encyclopedia topic titles are shortened to fit an 18-byte
-row ("Speed & Mobility", "MedalPart Affinity").
+Known issues (see also [Issues](../../issues)):
+
+- A save made in v1.0 while the player was stuck after a robattle may be damaged; go back to an earlier one.
+- The Medaforce name "Medaforce Double" is slightly wider than its box in the battle menu.
+- Some names are shortened to fit the game's own limits: two encyclopedia topic titles ("Speed & Mobility",
+  "MedalPart Affinity"), 20 weapon kinds in the battle menu (such as "Perfect Def") and 3 Medal skills.
+- Small drawing flaws in both versions, already in v1.0 and to be fixed in a later version:
+  - Medaroad Race: a row of stray marks to the right of the title.
+  - Parts shop: a small white tick to the right of the title; the OK label sits about 3 pixels low.
+  - Part details: a few blue pixels under the PARTS title; the HELP label touches the START button.
+  - Options: tiny marks after LONG, SHORT and ON.
+  - Title menu: CONTINUE, NEW GAME and OPTIONS lack the original's dark outline.
+  - Medals and battle preparation: the M of MEDALS / MEDABOTS is cut off slightly on the left.
+  - Name entry: the title covers part of the stripe ornament beside it.
+  - Baseball: the PLAY BALL! banner is slightly left of centre.
+
+## Changes
+
+**v1.1** (2026-12-29), both versions: fixes robattles where the opponents' Medabots left the screen, and the player being
+unable to walk afterwards. 23 English names were too long for the battle menu and overwrote game memory; they are now
+shorter. Thanks to @jpmedabots-lgtm for the report (issue 3). Apply the new patch to a clean Japanese ROM; in-game saves
+from v1.0 carry over, emulator savestates don't.
+
+**v1.0** (2026-11-17; Kabuto Version 2026-11-19): first release.
 
 ## Base ROM
 
@@ -34,7 +56,7 @@ row ("Speed & Mobility", "MedalPart Affinity").
 | CRC32 | 0FD35628 |
 | MD5 | d1415b84b039a978bdb920f917959779 |
 | SHA-1 | 573e980dffdee50d53b6f2a79d1db2d650731558 |
-| Patched | 9,437,184 bytes (the English text lives in an added 1 MiB), CRC32 0807CCF7 |
+| Patched | 9,437,184 bytes (the English text lives in an added 1 MiB), CRC32 D5FB2B3A (v1.1) |
 
 Kabuto Version patch:
 
@@ -45,10 +67,11 @@ Kabuto Version patch:
 | CRC32 | 54AF534D |
 | MD5 | 7ab12db7382122998aaf2756dcbac498 |
 | SHA-1 | c14e7612698342ccd495e4aef764d4083c5a4765 |
-| Patched | 9,437,184 bytes, CRC32 B6FA4B96 |
+| Patched | 9,437,184 bytes, CRC32 2783157B (v1.1) |
 
-Tested in MesenCE 2.2.1 with the official GBA BIOS. Start from a cold boot: emulator savestates made on the Japanese game
-carry its old text and font code and will show garbled text.
+Tested in MesenCE with the official GBA BIOS; the v1.1 battle fix also in mGBA 0.11.0. The Kabuto Version's fix was tested
+in the same battle, but not from a real Kabuto tournament save. Start from a cold boot: emulator savestates made on the
+Japanese game or on another version of the patch carry its old text and will show garbled text.
 
 ## What's here
 

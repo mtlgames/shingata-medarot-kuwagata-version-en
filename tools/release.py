@@ -29,7 +29,7 @@ SKILL = Path(_SKILL)  # tools/skill.py gives a str
 
 PY = [sys.executable, "-X", "utf8"]
 TMP = ROOT / "work/release_tmp"
-SWEEP_OLD = ROOT / "work/qa/sweep/strings_ef19ef1b.tsv"  # the build the sweep logs ran on
+SWEEP_OLD = ROOT / "work/qa/sweep/strings_f9164d00.tsv"  # the build the sweep logs ran on (v1.1)
 KABUTO_QA = ROOT / "work/qa/kabuto"  # the Kabuto build's visual tour (its manifest gates only --game kabuto)
 # per game: base ROM, build, release name, zip README, base hashes file
 GAMES = {

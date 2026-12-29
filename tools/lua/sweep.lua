@@ -34,6 +34,12 @@ L.on_exec(0x08040F6C, 0x08040F6C, function()
     if n <= #list then L.log(string.format("SWEEP %d %X f%d", n, list[n], L.frame)) end
   end
   if n >= 1 and n <= #list then
+    -- the replayed event never fills the F9 01-04 piece buffers; a battle does. Without an FE the box hangs on them
+    for b = 0x030005C6, 0x03000602, 20 do
+      local ended = false
+      for i = 0, 18 do ended = ended or emu.read(b + i, emu.memType.gbaMemory) == 0xFE end
+      if not ended then for i = 0, 5 do emu.write(b + i, i < 5 and 0xA2 or 0xFE, emu.memType.gbaMemory) end end
+    end
     local t = {}
     t["cpu.r0"] = list[n]
     emu.setState(t)

@@ -50,4 +50,6 @@ One line per gotcha: the reference file it belongs in, then the fact.
 - references/pipeline.md: a "strcpy" of a name may be a bounded copy that adds no terminator (Medarot GBA 0x08040A4C, count in r2). An English name of `count` bytes or more then runs on into whatever follows, and the damage shows up somewhere else (sprites offscreen, player stuck). Read the count at every call site and test every name against it.
 - references/platform-gba.md: mGBA/RetroArch .sav/.srm EEPROM files are byte-reversed in 8-byte groups relative to Mesen's; swap them or the game shows no Continue.
 - references/emulator-qa.md: `emu.write` without a memory type fails in Mesen; a shim that defaults it lets a script pass in mGBA only.
+- references/emulator-qa.md: a visual review at sheet scale missed stray pixels beside redrawn labels (a banner's leftover tiles, 5 px ticks) that a reviewer told to zoom every shot to 3x found at once. Put "zoom every shot" in the dispatch.
+- references/pipeline.md: `cp -r` of a verdicts folder loses the file times, and `qa_gate.py` reads verdicts oldest first, so fixed lines lose to old issues: use `cp -rp`.
 - `tools/glossary_names.py` ignores `--help` and rewrites glossary.md (drops the hand-written Kabuto rows).
