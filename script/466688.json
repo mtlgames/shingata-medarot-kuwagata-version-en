@@ -238,7 +238,7 @@
    "kind": "fe",
    "bytes": 8,
    "jp": "けいぞくむこう{item}",
-   "en": "Nullify Sustained{item}",
+   "en": "NullifySustained{item}",
    "status": "done",
    "notes": ""
   },
@@ -526,7 +526,7 @@
    "kind": "fe",
    "bytes": 8,
    "jp": "たいせいはかい{item}",
-   "en": "Destroy Resistance{item}",
+   "en": "Break Resistance{item}",
    "status": "done",
    "notes": ""
   },
@@ -538,7 +538,7 @@
    "kind": "fe",
    "bytes": 11,
    "jp": "メダフォースぼうそう{item}",
-   "en": "Medaforce Rampage{item}",
+   "en": "MF Rampage{item}",
    "status": "done",
    "notes": ""
   },

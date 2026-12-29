@@ -40,7 +40,7 @@ the `adds r0,#n; strh r0,[rX,#0xc]` in each handler):
 |---|---|---|---|
 | F7 n | 1 | 0x0804121C -> 0x08041BFC (+2) | unknown; not seen in the script so far |
 | F8 | 0 | 0x08041290 (+1) | unknown, reads state+0x27 (the alt-width-table flag) |
-| F9 n | 1 | 0x080411D0 -> 0x0804170C, jump table on n (0-4) | insert variable (jump table 0x08041748): F9 00 = player name at 0x03001D54 (verified in-game); F9 01-04 = 20-byte piece buffers 0x030005C6 / DA / EE / 0x03000602, filled by strcpy 0x08040A4C / 0x08043294 with item, part, weapon-kind, attack, part-slot names (battle lines like うつこうどう レーザー!) |
+| F9 n | 1 | 0x080411D0 -> 0x0804170C, jump table on n (0-4) | insert variable (jump table 0x08041748): F9 00 = player name at 0x03001D54 (verified in-game); F9 01-04 = 20-byte piece buffers 0x030005C6 / DA / EE / 0x03000602, filled by the bounded copies 0x08040A4C / 0x08043294 (r0 source, r1 buffer, r2 count: a name of `count` bytes or more loses its FE, see "Names drawn as sprites") with item, part, weapon-kind, attack, part-slot names (battle lines like うつこうどう レーザー!) |
 | FA n | 1 | 0x08041208 -> 0x08041B64 (+2) | battle messages (`メダフォースを ためた！ FA 50`): wait n frames (guess) |
 | FB a b c | 3 | 0x08041234 -> 0x08041310 (+4, reads p+1..p+3) | speaker / portrait: `FB 01 00 00` = player side, `FB 00 0B 00` = mother |
 | FC | 0 | 0x0804123A (+1) | new page (wait for A, clear box) |
@@ -50,6 +50,20 @@ the `adds r0,#n; strh r0,[rX,#0xc]` in each handler):
 
 D0-EF are **glyph codes, not control codes**: they fall through the glyph path with width 1 (see §Width table), which is
 why the probe shots showed them as narrow garbage that "ate" the bytes after them. They are 32 free glyph slots.
+
+## Names drawn as sprites (issue #3, verified in-game 2026-12-29)
+
+- Menus copy a name into a piece buffer with 0x08040A4C / 0x08043294 (r0 source, r1 buffer, **r2 count**). They stop
+  after `count` bytes and add no FE, so a name of `count` bytes or more is left without its end.
+- 0x08042218 (r0 text, r1 first slot) then writes one 0x40-byte record per character into the object table
+  0x03001DE0 until it reads FE. It has no limit; the table has 128 slots (ends 0x03003DE0).
+- Limits: weapon kind (46A508) count 12 at 0x08017926, slots 0x14-0x1E, **11 characters**. Skill (466688) count 17 at
+  0x08017F2C (Medaforce list) and in the medal screens (0x0800A5AE / A686 / A75A), slots 0x14-0x23, **16 characters**.
+  The next field starts at the following slot, so a bigger count alone would not help.
+- v1.0 broke this with "Perfect Defense" (15) and others: 203 characters went into slots 20-222. Slots 100-112 are the
+  opponents' sprites (they jumped off the bottom right); the run then crossed the field state at 0x030048B0-0x03005287.
+  Record 209 there (0x03005220-3C) is the player's movement state: left off the 16 px grid, the player can't walk.
+- Kept by `tests/test_name_copies.py` and the `weapon_kind` / `medal_skill` budgets in `data/windows.json`.
 
 ## Width table and line wrap (verified by disassembly; phase 5 must measure in-game)
 

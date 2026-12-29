@@ -203,6 +203,7 @@ and an Avoid spelling fails.
 | ロボロボ | Rubberobo | | ロボロボだん = Rubberobo Gang (official) | Roborobo |
 | ティンペット | Tinpet | | official | |
 | メダフォース | Medaforce | 10 | official | |
+| メダフォースぼうそう | Medaforce Rampage / MF Rampage | | medal skill; robattle box (16 characters, ~86 px): MF Rampage | |
 | メダル | Medal | | | |
 | パーツ | part / parts | | | |
 | ほねぐみ | frame | | the Tinpet is a Medabot's "frame" | |
@@ -278,49 +279,49 @@ and an Avoid spelling fails.
 | MーPKメダル | M-PK Medal | | item | |
 | おぼえていない | Not Known | | status | |
 | かいすうドレイン | Use Drain | | weapon kind | |
-| かいひふのう | Disable Evasion | | weapon kind | |
+| かいひふのう | Disable Evasion / No Evasion | | weapon kind; robattle box (11 max): No Evasion | |
 | かくとうトラップ | Melee Trap | | weapon kind | |
 | かぜのつばさ | Wind Wings | | item | |
 | かやくか | Explosive Shift | | attack | |
-| かやくむこう | Nullify Explosive | | weapon kind | |
-| かんぜんぼうぎょ | Perfect Defense | | weapon kind | |
+| かやくむこう | Nullify Explosive / Null Blast | | weapon kind; robattle box (11 max): Null Blast | |
+| かんぜんぼうぎょ | Perfect Defense / Perfect Def | | weapon kind; robattle box (11 max): Perfect Def | |
 | きゃくぶパーツと「ちけい」について | Legs Parts/Terrain | | tutorial topic | |
-| きゅうそくチャージ | Rapid Charge | | weapon kind | |
+| きゅうそくチャージ | Rapid Charge / RapidCharge | | weapon kind; robattle box (11 max): RapidCharge | |
 | きょうか | Enhance | | weapon kind | |
 | くわがたむし | Stag Beetle | | item | |
 | かぶとむし | Rhino Beetle | | item (Kabuto Version) | dialogue: rhino beetle |
 | リボルバー | Revolver | | Kabuto starter right arm | as in 4FE46B |
 | サブマシンガン | Submachine Gun | | Kabuto starter left arm | as in 4FE489 |
 | オチツカー | Ochitsukar | | Kabuto starter legs | as in 4FE4AB; puns on おちついて (stay calm) |
-| けいぞくかいふく | Sustained Recover | | weapon kind | |
+| けいぞくかいふく | Sustained Recover / Regenerate | | weapon kind; robattle box (11 max): Regenerate | |
 | けいたいでんわ | Cell Phone | | item | |
 | こうがくか | Beam Shift | | attack | |
-| こうがくむこう | Nullify Beam | | weapon kind | |
-| こうげきクリア | Attack Clear | | weapon kind | |
+| こうがくむこう | Nullify Beam / NullifyBeam | | weapon kind; robattle box (11 max): NullifyBeam | |
+| こうげきクリア | Attack Clear / AttackClear | | weapon kind; robattle box (11 max): AttackClear | |
 | こうげきトラップ | Attack Trap | | attack | |
 | こわれている | Broken | | status | |
 | こんらん | Confusion | | weapon kind | |
 | しのびチケット | Ninja Ticket | | item | |
-| しゃげきトラップ | Shooting Trap | | weapon kind | |
-| しょうじょうクリア | Status Clear | | weapon kind | |
+| しゃげきトラップ | Shooting Trap / Shoot Trap | | weapon kind; robattle box (11 max): Shoot Trap | |
+| しょうじょうクリア | Status Clear / StatusClear | | weapon kind; robattle box (11 max): StatusClear | |
 | しようふのう | Disable | | weapon kind | |
 | じゅうりょくか | Gravity Shift | | attack | |
-| じゅうりょくむこう | Nullify Gravity | | weapon kind | |
-| じょうじチャージ | Constant Charge | | weapon kind | |
+| じゅうりょくむこう | Nullify Gravity / NullGravity | | weapon kind; robattle box (11 max): NullGravity | |
+| じょうじチャージ | Constant Charge / Auto Charge | | weapon kind; robattle box (11 max): Auto Charge | |
 | せっちいりょくアップ | Trap Power Up | | attack | |
 | せんぼうきょう | Periscope | | item | |
 | そせい | Resurrect | | weapon kind | |
 | つかえない | Unusable | | status | |
 | てんとう | Knockdown | | weapon kind | |
 | へんか | Change | | weapon kind | |
-| へんか／かいふく | Change/Recover | | weapon kind | |
-| へんか／こうげき | Change/Attack | | weapon kind | |
-| へんか／ぼうがい | Change/Jamming | | weapon kind | |
-| へんか／ぼうぎょ | Change/Defense | | weapon kind | |
+| へんか／かいふく | Change/Recover | | weapon kind; robattle box (11 max): Change/Heal | |
+| へんか／こうげき | Change/Attack | | weapon kind; robattle box (11 max): Change/Atk | |
+| へんか／ぼうがい | Change/Jamming | | weapon kind; robattle box (11 max): Change/Jam | |
+| へんか／ぼうぎょ | Change/Defense | | weapon kind; robattle box (11 max): Change/Def | |
 | ほしのかけら | Star Fragment | | item | |
-| ほじょチャージ | Charge Support | | weapon kind | |
-| ぼうぎょふのう | Disable Defense | | weapon kind | |
-| みまんぼうぎょ | Threshold Defense | | weapon kind | |
+| ほじょチャージ | Charge Support / Charge Aid | | weapon kind; robattle box (11 max): Charge Aid | |
+| ぼうぎょふのう | Disable Defense / No Defense | | weapon kind; robattle box (11 max): No Defense | |
+| みまんぼうぎょ | Threshold Defense / Limit Guard | | weapon kind; robattle box (11 max): Limit Guard | |
 | アンチエア | Anti-Air | | weapon kind | |
 | アンチシー | Anti-Water | | weapon kind | |
 | ウィルス | Virus | | weapon kind | |
@@ -333,7 +334,7 @@ and an Avoid spelling fails.
 | ソード | Sword | | weapon kind | |
 | タウンマップ | Town Map | | item | |
 | ダメロット | Meda-dud | | item | |
-| チャージドレイン | Charge Drain | | weapon kind | |
+| チャージドレイン | Charge Drain / ChargeDrain | | weapon kind; robattle box (11 max): ChargeDrain | |
 | ツビーベル | Zwiebel | | part | |
 | デストロイ | Destroy | | weapon kind | |
 | トラップむこう | Nullify Trap | | attack | |
@@ -343,7 +344,7 @@ and an Avoid spelling fails.
 | パーツの「せいこう」について | Part Success | | tutorial topic | |
 | ビーム | Beam | | weapon kind | |
 | ファイヤー | Fire | | weapon kind | |
-| フォースせいぎょ | Force Control | | weapon kind | |
+| フォースせいぎょ | Force Control / MF Control | | weapon kind; robattle box (11 max): MF Control | |
 | フォースドレイン | Force Drain | | weapon kind | |
 | フリーズ | Freeze | | weapon kind | |
 | ブレイク | Break | | weapon kind | |

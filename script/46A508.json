@@ -142,7 +142,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "しゃげきトラップ{item}",
-   "en": "Shooting Trap{item}",
+   "en": "Shoot Trap{item}",
    "status": "done",
    "notes": ""
   },
@@ -154,7 +154,7 @@
    "kind": "fe",
    "bytes": 8,
    "jp": "こうげきクリア{item}",
-   "en": "Attack Clear{item}",
+   "en": "AttackClear{item}",
    "status": "done",
    "notes": ""
   },
@@ -274,7 +274,7 @@
    "kind": "fe",
    "bytes": 10,
    "jp": "しょうじょうクリア{item}",
-   "en": "Status Clear{item}",
+   "en": "StatusClear{item}",
    "status": "done",
    "notes": ""
   },
@@ -286,7 +286,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "フォースせいぎょ{item}",
-   "en": "Force Control{item}",
+   "en": "MF Control{item}",
    "status": "done",
    "notes": ""
   },
@@ -298,7 +298,7 @@
    "kind": "fe",
    "bytes": 8,
    "jp": "こうがくむこう{item}",
-   "en": "Nullify Beam{item}",
+   "en": "NullifyBeam{item}",
    "status": "done",
    "notes": ""
   },
@@ -310,7 +310,7 @@
    "kind": "fe",
    "bytes": 7,
    "jp": "かやくむこう{item}",
-   "en": "Nullify Explosive{item}",
+   "en": "Null Blast{item}",
    "status": "done",
    "notes": ""
   },
@@ -322,7 +322,7 @@
    "kind": "fe",
    "bytes": 10,
    "jp": "じゅうりょくむこう{item}",
-   "en": "Nullify Gravity{item}",
+   "en": "NullGravity{item}",
    "status": "done",
    "notes": ""
   },
@@ -346,7 +346,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "かんぜんぼうぎょ{item}",
-   "en": "Perfect Defense{item}",
+   "en": "Perfect Def{item}",
    "status": "done",
    "notes": ""
   },
@@ -358,7 +358,7 @@
    "kind": "fe",
    "bytes": 8,
    "jp": "みまんぼうぎょ{item}",
-   "en": "Threshold Defense{item}",
+   "en": "Limit Guard{item}",
    "status": "done",
    "notes": ""
   },
@@ -382,7 +382,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "けいぞくかいふく{item}",
-   "en": "Sustained Recover{item}",
+   "en": "Regenerate{item}",
    "status": "done",
    "notes": ""
   },
@@ -466,7 +466,7 @@
    "kind": "fe",
    "bytes": 8,
    "jp": "ほじょチャージ{item}",
-   "en": "Charge Support{item}",
+   "en": "Charge Aid{item}",
    "status": "done",
    "notes": ""
   },
@@ -478,7 +478,7 @@
    "kind": "fe",
    "bytes": 10,
    "jp": "きゅうそくチャージ{item}",
-   "en": "Rapid Charge{item}",
+   "en": "RapidCharge{item}",
    "status": "done",
    "notes": ""
   },
@@ -490,7 +490,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "じょうじチャージ{item}",
-   "en": "Constant Charge{item}",
+   "en": "Auto Charge{item}",
    "status": "done",
    "notes": ""
   },
@@ -502,7 +502,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "チャージドレイン{item}",
-   "en": "Charge Drain{item}",
+   "en": "ChargeDrain{item}",
    "status": "done",
    "notes": ""
   },
@@ -562,7 +562,7 @@
    "kind": "fe",
    "bytes": 7,
    "jp": "かいひふのう{item}",
-   "en": "Disable Evasion{item}",
+   "en": "No Evasion{item}",
    "status": "done",
    "notes": ""
   },
@@ -574,7 +574,7 @@
    "kind": "fe",
    "bytes": 8,
    "jp": "ぼうぎょふのう{item}",
-   "en": "Disable Defense{item}",
+   "en": "No Defense{item}",
    "status": "done",
    "notes": ""
   },
@@ -682,7 +682,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "へんか／ぼうがい{item}",
-   "en": "Change/Jamming{item}",
+   "en": "Change/Jam{item}",
    "status": "done",
    "notes": ""
   },
@@ -694,7 +694,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "へんか／こうげき{item}",
-   "en": "Change/Attack{item}",
+   "en": "Change/Atk{item}",
    "status": "done",
    "notes": ""
   },
@@ -706,7 +706,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "へんか／ぼうぎょ{item}",
-   "en": "Change/Defense{item}",
+   "en": "Change/Def{item}",
    "status": "done",
    "notes": ""
   },
@@ -718,7 +718,7 @@
    "kind": "fe",
    "bytes": 9,
    "jp": "へんか／かいふく{item}",
-   "en": "Change/Recover{item}",
+   "en": "Change/Heal{item}",
    "status": "done",
    "notes": ""
   }

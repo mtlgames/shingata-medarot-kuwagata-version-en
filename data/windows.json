@@ -49,10 +49,23 @@
       "evidence": "robattle_parts (command menu > parts): the teal box under the H/R/L picker shows a 46F0BC entry; the 10-byte ruler (68 px) is centred in an 85 px inner area x=77..161 (work/qa/wg/bp_z.png)",
       "notes": "the same table is also copied into message pieces (0x08017E5A -> 0x030005C6), which allow more; the box is the smaller budget"
     },
-    "var_piece": {
-      "px": 100, "bytes": 19, "status": "measured",
-      "evidence": "code: the table's entries are strcpy'd (0x08040A4C / 0x08043294) into the F9 n piece buffers at 0x030005C6 + 20*n (0x0801D8F6, 0x08021582, 0x08025C10 part slots; 0x0801EC4E weapon kinds; 0x08017E8C attack names; 0x0800F60C model codes), so 19 bytes + terminator before the next buffer. On screen: the original's battle line 'うつこうどう レーザー!' (work/qa/wg/atkjp_msg.png, robattle_attack f6320) = action piece + weapon-kind piece in the 208 px battle box; the marker build draws a 10-byte piece ruler inline whole (work/qa/wg/three3.png)",
-      "notes": "px is a share of the 208 px battle line, not a box edge: two pieces (2 x 100) leave no room for the connector, so keep pieces that share a line short (action + weapon kind ~ 70 px each). Lines containing {var:01}-{var:04} are linted with each var at 100 px"
+    "weapon_kind": {
+      "px": 64, "bytes": 11, "status": "measured",
+      "evidence": "robattle part picker (command menu > parts): 0x08017928 copies 12 bytes to 0x030005C6 without adding a terminator, 0x08017942 draws one object per character from slot 0x14 into an 8-cell box, and the next field starts at slot 0x1F. A 12+ character name lost its FE and ran on over ~200 objects (issue #3)",
+      "notes": "also a message piece (0x0801EC7E, 14 bytes), which allows more; the picker is the smaller budget"
+    },
+    "medal_skill": {
+      "px": 100, "bytes": 16, "status": "measured",
+      "evidence": "robattle Medaforce list (0x08017F2E) and medal screen (0x0800A5AE, 0x0800A686, 0x0800A75A): 17-byte copies without a terminator; the list draws from object slot 0x14 and the next field starts at 0x24. 17+ characters ran on like weapon_kind (issue #3)"
+    },
+    "model_code": {
+      "px": 100, "bytes": 6, "status": "measured",
+      "evidence": "both copies of the table take 7 bytes (tests/test_name_copies.py)"
+    },
+    "part_slot": {
+      "px": 100, "bytes": 13, "status": "measured",
+      "evidence": "the table's 7 copies (0x0801D8F6, 0x08021582, 0x08025C10...) take 14 bytes into the F9 n piece buffers at 0x030005C6 + 20*n (tests/test_name_copies.py)",
+      "notes": "px is a share of the 208 px battle line, not a box edge. Lines containing {var:01}-{var:04} are linted with each var at 100 px"
     }
   },
   "page_tables": {
@@ -75,7 +88,7 @@
     "46E60C": "name_box_10",
     "46A6F0": "name_box_10",
     "46EDA0": "battle_menu", "46F0BC": "battle_status_box",
-    "466688": "var_piece", "469450": "var_piece", "46A508": "var_piece", "470B08": "var_piece",
+    "466688": "medal_skill", "469450": "model_code", "46A508": "weapon_kind", "470B08": "part_slot",
     "*ff": "dialogue"
   }
 }
